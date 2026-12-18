@@ -1,0 +1,40 @@
+seed: 42
+
+data:
+  source: synthetic            # synthetic | csv
+  csv_path: data/cicids2017.csv  # used when source: csv (CIC-IDS2017 style, with a "Label" column)
+  n_samples: 60000
+  attack_fraction: 0.12
+  test_size: 0.2
+  val_size: 0.15
+
+model:
+  # Supervised detector for known attack families
+  classifier:
+    n_estimators: 250
+    max_depth: 14
+    min_samples_leaf: 2
+    class_weight: balanced_subsample
+  # Unsupervised detector for novel / zero-day behaviour (trained on benign traffic only)
+  anomaly:
+    n_estimators: 200
+    contamination: 0.01
+  # Risk score = max(supervised attack probability, anomaly_weight * anomaly score).
+  # Either detector can raise an alert; the weight caps how much the unsupervised stage can claim.
+  anomaly_weight: 0.6
+
+threshold:
+  # Operating point chosen on validation data: highest recall subject to this false-positive
+  # budget. An FPR budget does not depend on attack prevalence, unlike a precision floor.
+  max_fpr: 0.001
+  # Second tier: flows the anomaly detector finds unusual but that did not trigger an alert go to
+  # an analyst review / threat-hunting queue. This is the benign share allowed into that queue.
+  review_fpr: 0.01
+
+monitoring:
+  psi_warn: 0.10
+  psi_alert: 0.25
+
+paths:
+  model_dir: models
+  report_dir: reports
