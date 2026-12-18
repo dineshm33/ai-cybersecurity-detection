@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ThreatDetect: AI Network Threat Detection
 
 A production-style machine-learning system that scores network flows for malicious behaviour. It covers the whole lifecycle: data ingestion, feature engineering, training, threshold calibration against a false-positive budget, evaluation, a scoring API, drift monitoring, tests, Docker and CI.
@@ -117,3 +118,7 @@ Expect lower numbers than the synthetic ones. Adjust `threshold.max_fpr` and the
 - The Dockerfile has not been built in the authoring environment (no Docker daemon was available); the Python code, tests and live API were run.
 
 See `docs/MODEL_CARD.md` for intended use and risks.
+=======
+# ai-cybersecurity-detection
+An Advanced AI-Powered Cybersecurity Threat Detection System that combines Machine Learning, real-time network traffic monitoring, and anomaly detection to identify, analyze, and prevent potential cyber threats. Supports dataset-based analysis and live monitoring with automated threat classification, alerts, and security insights.
+>>>>>>> 2295c2044e31207e21d2734776bb1023716a078b
